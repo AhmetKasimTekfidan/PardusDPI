@@ -67,7 +67,7 @@ Görüntüler Pardus 25.2'de, deneme amaçlı `.test` siteleriyle alındı.
 ## Nasıl çalışır?
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[Tarayıcı] --> B[nftables]
     B -->|ilk paketler| C[PardusDPI servisi]
     B -->|geri kalan trafik| E[İnternet]
