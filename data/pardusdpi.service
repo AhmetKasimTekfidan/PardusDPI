@@ -1,0 +1,25 @@
+[Unit]
+Description=PardusDPI paket işleme servisi
+After=network.target nftables.service
+
+[Service]
+Type=notify
+User=pardusdpi
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
+ExecStart=/usr/bin/pardusdpi serve
+# Kurallar motor hazır olunca eklenir, servis çökse bile kaldırılır.
+# Böylece servis çalışmadığında internet erişimi kesilmez.
+ExecStartPost=+/usr/bin/pardusdpi rules-on
+ExecStopPost=+/usr/bin/pardusdpi rules-off
+RuntimeDirectory=pardusdpi
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+
+[Install]
+WantedBy=multi-user.target

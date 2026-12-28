@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=PardusDPI
+Comment=Erişim yöntemlerini ve DNS'i yönet
+Exec=pardusdpi-gui
+Icon=pardusdpi
+Terminal=false
+Categories=Network;
+Keywords=dpi;dns;goodbyedpi;internet;
+StartupWMClass=pardusdpi-gui
